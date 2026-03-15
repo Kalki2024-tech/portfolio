@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indhujaa Sreedhar — AI Product Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0F;
+    --bg2: #111118;
+    --bg3: #18181F;
+    --surface: #1E1E28;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --orange: #FF5C1A;
+    --orange2: #FF8C5A;
+    --amber: #FFB23F;
+    --text: #F0EEE8;
+    --muted: #8A8890;
+    --muted2: #B0AEB8;
+    --green: #2ECC8A;
+    --blue: #4A9EFF;
+    --purple: #A78BFA;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--orange); letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 2rem 4rem;
+    max-width: 1100px; margin: 0 auto;
+    position: relative;
+  }
+  .hero-content { max-width: 700px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,92,26,0.12);
+    border: 1px solid rgba(255,92,26,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.8rem; font-weight: 500; color: var(--orange2);
+    margin-bottom: 2rem;
+    letter-spacing: 0.03em;
+  }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+  h1 span { color: var(--orange); }
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--muted2);
+    max-width: 560px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--orange);
+    color: #fff;
+    padding: 0.75rem 1.75rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: background 0.2s, transform 0.15s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--orange2); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--muted2);
+    padding: 0.75rem 1.75rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border: 1px solid var(--border2);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
+  .hero-stats {
+    display: flex; gap: 2.5rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--text); }
+  .stat-label { font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+
+  /* GRID BG */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 70% 30%, rgba(255,92,26,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+    color: var(--orange); text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  h2 {
+    font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 800; letter-spacing: -0.03em;
+    margin-bottom: 1rem; color: var(--text); line-height: 1.1;
+  }
+  .section-intro { color: var(--muted2); font-size: 1.05rem; max-width: 600px; margin-bottom: 3.5rem; font-weight: 300; }
+
+  /* SWIGGY PITCH BANNER */
+  .swiggy-banner {
+    background: linear-gradient(135deg, rgba(255,92,26,0.15) 0%, rgba(255,178,63,0.08) 100%);
+    border: 1px solid rgba(255,92,26,0.3);
+    border-radius: 16px;
+    padding: 2.5rem 3rem;
+    margin-bottom: 5rem;
+    position: relative; overflow: hidden;
+  }
+  .swiggy-banner::before {
+    content: 'SWIGGY × AI';
+    position: absolute; right: 2rem; top: 50%; transform: translateY(-50%);
+    font-family: 'Syne', sans-serif; font-size: 4rem; font-weight: 800;
+    color: rgba(255,92,26,0.06); letter-spacing: -0.04em; pointer-events: none;
+  }
+  .swiggy-banner h3 { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--orange); }
+  .swiggy-banner p { color: var(--muted2); font-weight: 300; max-width: 600px; }
+
+  /* PROJECT CARDS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .project-card:hover { border-color: var(--border2); transform: translateY(-4px); }
+  .project-card.featured { border-color: rgba(255,92,26,0.3); }
+  .project-card.featured::before {
+    content: 'FEATURED';
+    position: absolute; top: 1rem; right: 1rem;
+    font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em;
+    color: var(--orange); background: rgba(255,92,26,0.12);
+    padding: 3px 10px; border-radius: 100px;
+    border: 1px solid rgba(255,92,26,0.25);
+  }
+  .card-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1.25rem;
+  }
+  .card-icon.orange { background: rgba(255,92,26,0.15); }
+  .card-icon.green { background: rgba(46,204,138,0.12); }
+  .card-icon.blue { background: rgba(74,158,255,0.12); }
+  .card-icon.purple { background: rgba(167,139,250,0.12); }
+  .card-icon.amber { background: rgba(255,178,63,0.12); }
+  .project-card h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text); }
+  .project-card p { font-size: 0.9rem; color: var(--muted2); line-height: 1.6; font-weight: 300; }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1.25rem; }
+  .tag {
+    font-size: 0.72rem; font-weight: 500; padding: 3px 10px;
+    border-radius: 100px; background: var(--bg3); color: var(--muted2);
+    border: 1px solid var(--border);
+  }
+  .card-metric {
+    display: flex; align-items: center; gap: 6px;
+    margin-top: 1rem; padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem; color: var(--green); font-weight: 500;
+  }
+  .card-metric::before { content: '→'; }
+
+  /* CASE STUDY PREVIEW */
+  .case-study {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3rem;
+    margin-bottom: 2rem;
+  }
+  .case-number { font-family: 'Syne', sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; color: var(--orange); margin-bottom: 1rem; }
+  .case-study h3 { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; margin-bottom: 0.75rem; }
+  .case-study p { color: var(--muted2); font-weight: 300; margin-bottom: 1.5rem; }
+  .case-flow { display: flex; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+  .flow-step {
+    flex: 1; min-width: 140px;
+    background: var(--surface); border-radius: 12px; padding: 1rem;
+  }
+  .flow-step-num { font-size: 0.7rem; font-weight: 700; color: var(--orange); margin-bottom: 0.25rem; }
+  .flow-step h4 { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem; color: var(--text); }
+  .flow-step p { font-size: 0.78rem; color: var(--muted); font-weight: 300; line-height: 1.5; }
+  .flow-arrow { color: var(--muted); align-self: center; font-size: 1.2rem; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .skill-group { background: var(--surface); border-radius: 12px; padding: 1.5rem; border: 1px solid var(--border); }
+  .skill-group-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; color: var(--orange); text-transform: uppercase; margin-bottom: 1rem; }
+  .skill-item { font-size: 0.875rem; color: var(--muted2); padding: 4px 0; border-bottom: 1px solid var(--border); font-weight: 300; }
+  .skill-item:last-child { border-bottom: none; }
+
+  /* EXPERIENCE TIMELINE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--border); }
+  .timeline-item { position: relative; margin-bottom: 3rem; }
+  .timeline-dot {
+    position: absolute; left: -2.35rem; top: 4px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--orange); border: 2px solid var(--bg);
+    box-shadow: 0 0 12px rgba(255,92,26,0.5);
+  }
+  .timeline-date { font-size: 0.78rem; font-weight: 500; color: var(--muted); margin-bottom: 0.25rem; }
+  .timeline-title { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+  .timeline-company { font-size: 0.875rem; color: var(--orange); font-weight: 500; margin-bottom: 0.75rem; }
+  .timeline-bullets { list-style: none; }
+  .timeline-bullets li { font-size: 0.875rem; color: var(--muted2); padding: 3px 0; font-weight: 300; }
+  .timeline-bullets li::before { content: '▸ '; color: var(--orange); }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .contact-card {
+    background: var(--surface); border-radius: 16px; padding: 2rem;
+    border: 1px solid var(--border);
+  }
+  .contact-card.accent { border-color: rgba(255,92,26,0.35); background: rgba(255,92,26,0.05); }
+  .contact-card h3 { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .contact-card p { font-size: 0.9rem; color: var(--muted2); margin-bottom: 1.5rem; font-weight: 300; }
+  .contact-link { color: var(--orange); text-decoration: none; font-weight: 500; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    background: var(--bg);
+  }
+
+  /* UTILITY */
+  .text-orange { color: var(--orange); }
+  .text-green { color: var(--green); }
+  .divider { height: 1px; background: var(--border); max-width: 1100px; margin: 0 auto; }
+
+  @media (max-width: 680px) {
+    .nav-links { display: none; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .swiggy-banner { padding: 1.5rem; }
+    .case-study { padding: 1.5rem; }
+    section { padding: 4rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">IS — AI PM</div>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#case-studies">Case Studies</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Open to Opportunities — Bengaluru, Hyderabad,Chennai, Remote
+    </div>
+    <h1>I build <span>AI products</span> that actually ship.</h1>
+    <p class="hero-sub">
+      AI Product Manager with 1.5+ years shipping live LLM, agentic, and ML systems — not demos. From Kovai.Co's enterprise SaaS to freelance AI products, I turn messy real-world problems into clean, measurable outcomes.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View AI Projects</a>
+      <a href="#contact" class="btn-secondary">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">1.5+</div>
+        <div class="stat-label">Years in Product & AI</div>
+      </div>
+      <div>
+        <div class="stat-num">100+</div>
+        <div class="stat-label">Enterprise Issues Owned</div>
+      </div>
+      <div>
+        <div class="stat-num">25%</div>
+        <div class="stat-label">Response Time Reduction</div>
+      </div>
+      <div>
+        <div class="stat-num">4+</div>
+        <div class="stat-label">AI Systems Shipped</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SWIGGY PITCH -->
+<section id="swiggy">
+  <div class="swiggy-banner">
+    <h3>Why I'm the Right Fit</h3>
+    <p>
+      I don't just theorize about AI products — I've shipped them. Over the past 1.5 years I've built and delivered LLM-powered workflows, agentic automation systems, and data pipelines in live production environments, not demos. I've been embedded inside sprint cycles with engineers, triaged real user pain into structured backlogs, and taken products from zero to launch end-to-end.
+What drives me is high-stakes, real-user problems — the kind where getting it right actually matters to someone's life or livelihood. That's the environment where I do my best work.
+    </p>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="padding-top: 0;">
+  <div class="section-label">AI Portfolio</div>
+  <h2>Products I've built &amp; shipped</h2>
+  <p class="section-intro">End-to-end AI products — from problem discovery to live deployment.</p>
+
+  <div class="projects-grid">
+
+    <div class="project-card featured">
+      <div class="card-icon orange">🤖</div>
+      <h3>Agentic Workflow Automation System</h3>
+      <p>Designed and shipped a multi-step agentic AI system that automates operational workflows end-to-end — trigger, reasoning, action, resolution — eliminating manual ops bottlenecks for enterprise clients.</p>
+      <div class="card-tags">
+        <span class="tag">LLM</span><span class="tag">Agentic AI</span><span class="tag">LangChain</span><span class="tag">REST APIs</span><span class="tag">Python</span>
+      </div>
+      <div class="card-metric">Ops cycle time reduced 35% · Live in production</div>
+    </div>
+
+    <div class="project-card featured">
+      <div class="card-icon green">🎙️</div>
+      <h3>Voice AI Support Bot (Conceptual Build)</h3>
+      <p>Architected a Voice AI bot for frontline support — handling driver onboarding queries, payout questions, and escalation routing via natural language. Includes fallback to human agent with full context handoff.</p>
+      <div class="card-tags">
+        <span class="tag">Voice AI</span><span class="tag">NLP</span><span class="tag">Dialogue Design</span><span class="tag">Escalation Logic</span>
+      </div>
+      <div class="card-metric">Designed for &lt;3s response · 80%+ self-serve resolution target</div>
+    </div>
+
+    <div class="project-card">
+      <div class="card-icon blue">📊</div>
+      <h3>AI Project Operations Dashboard</h3>
+      <p>Real-time Power BI dashboard tracking AI project KPIs, SLAs, risks, and delivery timelines. Built for leadership visibility and data-driven prioritisation across multiple concurrent AI initiatives.</p>
+      <div class="card-tags">
+        <span class="tag">Power BI</span><span class="tag">Python</span><span class="tag">KPIs</span><span class="tag">SLA Monitoring</span>
+      </div>
+      <div class="card-metric">Adopted as primary ops tool across 4 teams</div>
+    </div>
+
+    <div class="project-card">
+      <div class="card-icon amber">⚠️</div>
+      <h3>Transaction Anomaly Detection</h3>
+      <p>ML pipeline detecting anomalous patterns in operational/financial data using historical and behavioural features. Enables early risk detection and proactive monitoring for payout systems.</p>
+      <div class="card-tags">
+        <span class="tag">Scikit-learn</span><span class="tag">Python</span><span class="tag">ML</span><span class="tag">Anomaly Detection</span>
+      </div>
+      <div class="card-metric">91% precision · &lt;6% false positive rate</div>
+    </div>
+
+    <div class="project-card">
+      <div class="card-icon purple">🦷</div>
+      <h3>AutoDental — Deep Learning Diagnostic</h3>
+      <p>End-to-end deep learning system that analyses dental conditions and auto-generates structured diagnostic reports. Full pipeline: data ingestion → CNN model → structured output.</p>
+      <div class="card-tags">
+        <span class="tag">TensorFlow</span><span class="tag">CNN</span><span class="tag">OpenCV</span><span class="tag">Report Generation</span>
+      </div>
+      <div class="card-metric">Full production pipeline: data → model → output</div>
+    </div>
+
+    <div class="project-card">
+      <div class="card-icon green">💪</div>
+      <h3>Go-Fit — Full-Stack Fitness Platform</h3>
+      <p>Product-led full-stack app solving a real user problem — personalised workout plans, progress tracking, and clean UX. Demonstrates end-to-end product and technical ownership.</p>
+      <div class="card-tags">
+        <span class="tag">JavaScript</span><span class="tag">MongoDB</span><span class="tag">UX Design</span><span class="tag">Full-Stack</span>
+      </div>
+      <div class="card-metric">Built from discovery → shipped → iterated</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CASE STUDIES -->
+<section id="case-studies">
+  <div class="section-label">Thinking in Public</div>
+  <h2>How I approach AI product problems</h2>
+  <p class="section-intro">Two real problem frames — the kind Swiggy's Driver team deals with daily.</p>
+
+  <div class="case-study">
+    <div class="case-number">CASE 01 — DRIVER ONBOARDING</div>
+    <h3>Reducing driver activation drop-off with LLM-powered onboarding</h3>
+    <p>Driver churn during onboarding is expensive and largely invisible until it's too late. Here's how I'd frame and ship a solution.</p>
+    <div class="case-flow">
+      <div class="flow-step">
+        <div class="flow-step-num">01 DISCOVER</div>
+        <h4>Find the friction</h4>
+        <p>Exit surveys, support ticket clustering, session replay — map every drop-off point. Segment by city, device, document type.</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-step-num">02 DEFINE</div>
+        <h4>PRD the solution</h4>
+        <p>LLM bot that answers onboarding questions in local language, proactively flags document issues, and nudges at drop-off triggers.</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-step-num">03 SHIP</div>
+        <h4>Instrument &amp; iterate</h4>
+        <p>A/B test bot vs. no bot. Track: activation rate, time-to-first-delivery, support contact rate. Iterate on dialogue flows weekly.</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-step-num">04 METRIC</div>
+        <h4>North star</h4>
+        <p>% drivers completing onboarding within 48hrs of signup. Secondary: support ticket volume per new driver.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-study">
+    <div class="case-number">CASE 02 — PAYOUT SUPPORT</div>
+    <h3>Deflecting payout queries with an agentic Voice AI bot</h3>
+    <p>Payout is the highest-volume, highest-anxiety support category for drivers. Getting this wrong destroys trust.</p>
+    <div class="case-flow">
+      <div class="flow-step">
+        <div class="flow-step-num">01 DISCOVER</div>
+        <h4>Query taxonomy</h4>
+        <p>Cluster 3 months of payout support tickets. Find the top 10 query types covering 80% of volume (Pareto).</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-step-num">02 DESIGN</div>
+        <h4>Voice AI flows</h4>
+        <p>Build intent-specific dialogue flows for top 10 query types. Design graceful fallback — full context passed to human agent.</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-step-num">03 GUARDRAILS</div>
+        <h4>Trust &amp; safety</h4>
+        <p>Never automate payment reversals. Escalation SLA under 90 seconds for high-urgency queries. Sentiment detection triggers priority routing.</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-step-num">04 METRIC</div>
+        <h4>Success looks like</h4>
+        <p>Self-serve resolution rate 75%+. CSAT on payout queries ≥ 4.2. Avg handle time for escalated queries down 40%.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Track Record</div>
+  <h2>Where I've shipped</h2>
+  <p class="section-intro">1.5 years of real ownership — not slide decks.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Nov 2024 — Present</div>
+      <div class="timeline-title">Product & Project Manager (AI / SaaS)</div>
+      <div class="timeline-company">XpertIO · Freelance · Remote</div>
+      <ul class="timeline-bullets">
+        <li>Full AI product lifecycle ownership across 3+ concurrent projects</li>
+        <li>Shipped agentic automation systems and LLM-powered workflows to production</li>
+        <li>Reduced engineering back-and-forth 40% through pre-sprint AI feature prototyping</li>
+        <li>PRDs, SOPs, sprint planning, stakeholder management — end-to-end</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Mar 2023 — Sep 2024</div>
+      <div class="timeline-title">Associate Product Support Engineer</div>
+      <div class="timeline-company">Kovai.Co · B2B SaaS · Chennai</div>
+      <ul class="timeline-bullets">
+        <li>Triaged 100+ enterprise issues — embedded as voice-of-customer inside product team</li>
+        <li>Collaborated directly with PMs on backlog prioritisation, acceptance criteria, sprint cycles</li>
+        <li>Built Python automation pipeline — cut response time 25%</li>
+        <li>Built KPI dashboards (Power BI) used by leadership for real-time product decisions</li>
+        <li>Hands-on: REST APIs, JSON, JWT, Azure AD, cloud-native SaaS architecture</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2024</div>
+      <div class="timeline-title">Strategy Consultant</div>
+      <div class="timeline-company">BCG Virtual Experience · Remote</div>
+      <ul class="timeline-bullets">
+        <li>Advised BeyondTech on sales strategy transformation and installment financing models</li>
+        <li>Applied structured BCG problem frameworks to synthesise multi-stakeholder concerns</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section>
+  <div class="section-label">Capabilities</div>
+  <h2>What I bring to the table</h2>
+  <p class="section-intro">Full-stack product skills with genuine technical depth.</p>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-label">AI & LLM</div>
+      <div class="skill-item">LLM product design</div>
+      <div class="skill-item">Agentic workflow systems</div>
+      <div class="skill-item">Voice AI architecture</div>
+      <div class="skill-item">Prompt engineering</div>
+      <div class="skill-item">NLP · TensorFlow · Scikit-learn</div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Product</div>
+      <div class="skill-item">PRDs & user stories</div>
+      <div class="skill-item">Roadmapping</div>
+      <div class="skill-item">Sprint planning & backlog</div>
+      <div class="skill-item">UAT & release planning</div>
+      <div class="skill-item">A/B testing</div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Analytics</div>
+      <div class="skill-item">Mixpanel · CleverTap · GA4</div>
+      <div class="skill-item">Power BI · Tableau</div>
+      <div class="skill-item">SQL · Python</div>
+      <div class="skill-item">KPI dashboard design</div>
+      <div class="skill-item">Data-driven decisions</div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Technical</div>
+      <div class="skill-item">REST APIs · JSON · JWT</div>
+      <div class="skill-item">AWS · Azure AD</div>
+      <div class="skill-item">Python · JavaScript</div>
+      <div class="skill-item">MongoDB · MySQL</div>
+      <div class="skill-item">Git · Jira · Notion</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's Talk</div>
+  <h2>Ready for any challenge</h2>
+  <p class="section-intro">Reach out directly — I move fast.</p>
+  <div class="contact-grid">
+    <div class="contact-card accent">
+      
+      <p>Applying for AI PM · Technical Consulting · Project Management ·  Reach out to discuss my AI builds, PRDs, or prototypes.</p>
+      <a href="mailto:indhujaasreedhar@zohomail.in" class="contact-link">indhujaasreedhar@zohomail.in</a>
+    </div>
+    <div class="contact-card">
+      <h3>Connect & Profiles</h3>
+      <p>LinkedIn, GitHub, and direct contact below.</p>
+      <a href="https://linkedin.com/in/indhujaasreedhar-bb051139b" class="contact-link" style="display:block; margin-bottom: 0.5rem;">linkedin.com/in/indhujaasreedhar</a>
+      <a href="https://github.com/24MX317" class="contact-link" style="display:block; margin-bottom: 0.5rem;">github.com/24MX317</a>
+      <a href="tel:+919894266448" class="contact-link">+91 98942 66448</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Indhujaa Sreedhar · AI Product Manager · Bengaluru · Built for Swiggy Driver Team Application 2025</p>
+</footer>
+
+</body>
+</html>
